@@ -1,39 +1,155 @@
-\chapter{TUGAS KHUSUS}
-\section{Gambaran Umum Tugas Khusus}
-Tugas khusus selama Magang Industri adalah keterlibatan dalam analisis dan dukungan pengembangan fitur \textit{Chart of Accounts} (COA) pada [Nama Sistem]. COA merupakan daftar akun yang digunakan untuk mengelompokkan akun dalam pencatatan keuangan. Detail struktur, atribut, dan aturan bisnis fitur harus merujuk pada PRD dan hasil konfirmasi pengguna.
+\chapter{TUGAS KHUSUS: ANALISIS PEMERIKSAAN INTEGRASI FITUR COA}
 
-Penulis berperan sebagai Intern System Analyst. Tanggung jawab berfokus pada pengumpulan kebutuhan, dokumentasi, koordinasi, dan pengujian. Implementasi kode program dilakukan oleh programmer.
+\section{Latar Belakang Tugas Khusus}
+Fitur \textit{Chart of Accounts} (COA) berhubungan dengan pengelompokan akun dan pencatatan transaksi keuangan. Oleh karena itu, pemeriksaan fitur tidak cukup dilakukan dengan melihat apakah daftar akun dapat ditampilkan. Pemeriksaan perlu memastikan bahwa saldo akun dihitung dengan benar, transaksi dari modul sumber masuk sesuai aturan, jurnal menggunakan akun dan posisi Debit/Kredit yang tepat, serta dokumen dapat ditelusuri antara modul sumber, COA, dan \textit{General Ledger} (GL).
 
-\section{Tahapan Pelaksanaan}
-\subsection{Analisis Kebutuhan}
-Wawancara dilakukan untuk memahami kebutuhan pengguna dan ruang lingkup fitur. Hasilnya dianalisis menjadi kebutuhan yang akan digunakan pada perancangan alur.
+Dokumen pendukung berjudul \textit{Laporan Pengecekan Integrasi COA---Staging} memuat hasil pemeriksaan pada lingkungan \textit{staging} dengan data yang diambil pada 5 November 2026. Pemeriksaan tersebut membandingkan data COA, modul sumber, GL, dan pemetaan jurnal Accurate yang diberikan oleh System Analyst. Dokumen mencakup ringkasan temuan, bukti tangkapan layar, data respons server, nilai \textit{hash} SHA-256, serta langkah pemeriksaan ulang \parencite{dbklikcoa2026}.
 
-\subsection{Perancangan dan Validasi Alur}
-Flowchart disusun berdasarkan hasil analisis, kemudian divalidasi kepada pengguna. Masukan pengguna digunakan untuk menyempurnakan alur sebelum pekerjaan disampaikan kepada programmer.
-
-\subsection{Penyusunan PRD}
-PRD disusun untuk mendokumentasikan kebutuhan dan spesifikasi. Dokumen aktual PRD dapat ditempatkan sebagai lampiran atau dirujuk pada bagian ini sesuai izin perusahaan.
-
-\subsection{Koordinasi Pengembangan}
-Penulis melakukan briefing kepada programmer, menyusun timeline, dan membuat daftar pekerjaan untuk memantau progres penyelesaian. Pemantauan tersebut tidak dimaksudkan sebagai penilaian kinerja individu.
-
-\subsection{Pengujian}
-Penulis menyusun test case, melakukan manual testing terhadap fungsi satu per satu, dan menjalankan automation testing. Jumlah skenario, hasil lulus/gagal, dan temuan harus dilengkapi berdasarkan catatan pengujian aktual.
-
-\subsection{Presentasi dan Persetujuan Pengguna}
-Hasil pengembangan dipresentasikan kepada pengguna. Apabila belum disetujui, fitur tetap berada di staging untuk diperbaiki. Jika telah disetujui, fitur dapat dilanjutkan ke main/production sesuai prosedur perusahaan.
-
-\section{Hasil Pelaksanaan}
-Hasil pekerjaan yang dapat didokumentasikan meliputi:
+\section{Tujuan dan Ruang Lingkup}
+Tugas khusus ini bertujuan untuk:
 \begin{enumerate}
-\item Catatan kebutuhan pengguna hasil wawancara.
-\item Flowchart proses fitur COA dan hasil validasinya.
-\item Product Requirement Document (PRD).
-\item Briefing dan daftar task programmer.
-\item Timeline dan catatan pemantauan progres.
-\item Test case dan hasil manual testing.
-\item Dokumentasi automation testing.
-\item Hasil presentasi, persetujuan pengguna, dan status penerapan.
+\item Memeriksa konsistensi saldo akun yang ditampilkan COA dengan hasil perhitungan dari histori transaksi.
+\item Memeriksa keseimbangan Debit dan Kredit pada dokumen yang tercatat.
+\item Membandingkan jumlah dokumen dari modul sumber atau GL dengan dokumen yang tampil di COA.
+\item Memeriksa kesesuaian akun dan posisi Debit/Kredit dengan pemetaan jurnal yang menjadi acuan.
+\item Memeriksa keterlacakan dokumen dan kesesuaian status transaksi.
+\item Mengidentifikasi temuan yang perlu diklarifikasi atau ditindaklanjuti sebelum fitur dinyatakan siap.
 \end{enumerate}
 
-\noindent\textbf{Data yang perlu dilengkapi:} nama sistem, detail fungsi COA, tanggal dan durasi pengembangan, jumlah programmer yang terlibat jika boleh dicantumkan, jumlah test case, hasil pengujian, contoh temuan dan penyelesaian, serta status akhir fitur. Jangan mencantumkan informasi rahasia perusahaan tanpa izin.
+Ruang lingkup pemeriksaan dibatasi pada data yang tersedia di lingkungan \textit{staging} pada waktu pengambilan data. Hasilnya tidak dapat langsung dianggap sebagai kondisi lingkungan produksi atau kondisi sistem setelah tanggal pemeriksaan.
+
+\section{Metode Pemeriksaan}
+\subsection{Lingkungan dan Waktu Pemeriksaan}
+Pemeriksaan dilakukan pada lingkungan \textit{staging} DB Klik. Dokumen menyebutkan pengambilan data awal pada 5 November 2026 pukul 13.49 WIB dan pengambilan ulang bukti konkret pada sekitar pukul 14.43--14.47 WIB dengan hasil angka yang sama. Pemeriksaan bersifat baca-saja; permintaan yang mengubah data tidak dilakukan dan data sistem tidak diubah selama pengambilan bukti \parencite{dbklikcoa2026}.
+
+\subsection{Sumber Data dan Acuan}
+Sumber data yang dibandingkan meliputi:
+\begin{enumerate}
+\item Daftar akun dan halaman \textit{Account Detail} pada COA.
+\item Histori transaksi pada masing-masing akun COA.
+\item Data transaksi dari modul sumber seperti \textit{Received Item}, \textit{Purchase Invoice}, \textit{Purchase Return}, dan \textit{Pelunasan}.
+\item Data jurnal pada \textit{General Ledger}.
+\item Pemetaan jurnal Accurate yang diberikan oleh System Analyst sebagai acuan akun dan posisi Debit/Kredit.
+\end{enumerate}
+
+Bukti pendukung mencakup tangkapan layar, respons server dalam bentuk data mentah, waktu pengambilan, alamat halaman yang diperiksa, dan nilai SHA-256 untuk membantu pemeriksaan ulang integritas berkas. Informasi akun, dokumen, dan alamat sistem yang bersifat internal harus disamarkan apabila laporan akan dibagikan di luar perusahaan.
+
+\subsection{Langkah Pemeriksaan}
+Pemeriksaan dilakukan melalui tahapan berikut:
+\begin{enumerate}
+\item Mengidentifikasi kelompok akun COA dan membuka rincian akun yang dapat diperiksa.
+\item Mengambil saldo awal, saldo akhir, normal balance, jumlah transaksi, dan histori transaksi.
+\item Menghitung ulang saldo berdasarkan saldo normal akun.
+\item Memeriksa jumlah Debit dan Kredit pada dokumen yang tercatat.
+\item Menghitung jumlah transaksi pada modul sumber atau GL dan membandingkannya dengan jumlah dokumen di COA.
+\item Membandingkan akun dan posisi Debit/Kredit setiap baris jurnal dengan pemetaan yang menjadi acuan.
+\item Menelusuri nomor dokumen, tanggal, nominal, dan status antara modul sumber, COA, dan GL.
+\item Mengelompokkan hasil menjadi sesuai, tidak sesuai, perlu diperiksa, belum dapat dibuktikan, atau belum dikembangkan.
+\end{enumerate}
+
+\subsection{Batasan Pemeriksaan}
+Pemeriksaan pada dokumen pendukung merupakan pemeriksaan baca-saja terhadap data yang tersedia. Kemampuan akun Header menolak transaksi baru belum dapat dibuktikan karena tidak dilakukan transaksi uji. Selain itu, tidak terdapat akun nonaktif yang dapat diuji pada saat pengambilan data. Dua fitur, yaitu Pelunasan Marketplace dan Adjustment, tercatat belum dikembangkan sehingga tidak menjadi objek pengujian pada snapshot tersebut \parencite{dbklikcoa2026}.
+
+\section{Kriteria dan Ringkasan Hasil Pemeriksaan}
+Dokumen pemeriksaan mengelompokkan 31 butir pemeriksaan ke dalam enam area. Ringkasan status ditampilkan pada Tabel~\ref{tab:hasil-area-coa}. Status \textit{perlu diperiksa}, \textit{belum dapat dibuktikan}, dan \textit{belum dikembangkan} tidak digabungkan sebagai hasil gagal karena masing-masing memiliki makna yang berbeda.
+
+\begin{table}[H]
+\centering
+\caption{Ringkasan hasil pemeriksaan integrasi COA pada staging}
+\label{tab:hasil-area-coa}
+\small
+\begin{tabular}{|p{4.1cm}|r|r|r|r|r|r|}
+\hline
+\textbf{Area pemeriksaan} & \textbf{Sesuai} & \textbf{Tidak sesuai} & \textbf{Perlu cek} & \textbf{Belum terbukti} & \textbf{Belum dikembangkan} & \textbf{Jumlah}\\ \hline
+Wadah COA & 3 & 0 & 2 & 1 & 0 & 6\\ \hline
+Integrasi COA per fitur & 2 & 5 & 1 & 0 & 2 & 10\\ \hline
+Ketepatan akun & 1 & 2 & 0 & 0 & 0 & 3\\ \hline
+Asal-usul transaksi & 0 & 0 & 3 & 0 & 0 & 3\\ \hline
+Kesamaan dengan GL & 0 & 2 & 0 & 0 & 0 & 2\\ \hline
+Pengecekan GL sebagai sumber COA & 2 & 4 & 1 & 0 & 0 & 7\\ \hline
+\textbf{Total} & \textbf{8} & \textbf{13} & \textbf{7} & \textbf{1} & \textbf{2} & \textbf{31}\\ \hline
+\end{tabular}
+\end{table}
+
+Berdasarkan tabel tersebut, 8 dari 31 butir pemeriksaan dinyatakan sesuai. Sebanyak 13 butir dinyatakan tidak sesuai, 7 butir memerlukan pemeriksaan atau konfirmasi lebih lanjut, 1 butir belum dapat dibuktikan, dan 2 butir belum dikembangkan. Hasil ini menunjukkan bahwa pemeriksaan integrasi perlu melihat lebih dari sekadar keberadaan halaman COA. Kesesuaian transaksi dan hubungan dengan GL juga menjadi bagian penting dari kualitas fitur \parencite{dbklikcoa2026}.
+
+\section{Hasil Pemeriksaan dan Analisis}
+\subsection{Pemeriksaan Wadah COA dan Perhitungan Saldo}
+Pemeriksaan saldo dilakukan dengan menghitung ulang saldo akhir berdasarkan saldo awal, total Debit, total Kredit, dan saldo normal akun. Pada akun dengan saldo normal Debit, saldo akhir dihitung dari saldo awal ditambah Debit dan dikurangi Kredit. Pada akun dengan saldo normal Kredit, saldo akhir dihitung dari saldo awal ditambah Kredit dan dikurangi Debit.
+
+Hasil pemeriksaan menunjukkan 12 dari 13 akun yang diperiksa memiliki saldo akhir yang sama dengan hasil perhitungan ulang. Satu akun uji memiliki selisih Rp0,01 pada saldo yang sangat besar, yaitu saldo awal sekitar Rp9,999 triliun. Dokumen menyimpulkan bahwa perbedaan tersebut berkaitan dengan presisi atau pembulatan penyimpanan angka. Temuan ini perlu dipisahkan dari kesalahan pemetaan jurnal karena karakteristik masalahnya berkaitan dengan presisi nominal \parencite{dbklikcoa2026}.
+
+Selain saldo, pemeriksaan juga dilakukan terhadap keseimbangan jurnal dan duplikasi. Sebanyak 24 dokumen yang diperiksa memiliki jumlah Debit dan Kredit yang sama, dengan total masing-masing Rp60.075.532,53. Tidak ditemukan baris transaksi ganda pada 24 dokumen tersebut. Dokumen pembatalan dan posting ulang juga diperiksa untuk melihat apakah efek transaksi dibalik dan tidak dihitung lebih dari satu kali \parencite{dbklikcoa2026}.
+
+\subsection{Pemeriksaan Integrasi Transaksi per Fitur}
+Jumlah transaksi pada modul sumber atau GL dibandingkan dengan jumlah dokumen yang tercatat pada COA. Hasil ringkas ditampilkan pada Tabel~\ref{tab:integrasi-fitur-coa}.
+
+\begin{longtable}{|p{2.7cm}|p{3.0cm}|p{1.4cm}|p{1.4cm}|p{5.1cm}|}
+\caption{Perbandingan integrasi transaksi per fitur pada staging}\label{tab:integrasi-fitur-coa}\\
+\hline
+\textbf{Fitur} & \textbf{Data sumber yang diperiksa} & \textbf{Dokumen di COA} & \textbf{Status} & \textbf{Catatan hasil pemeriksaan}\\ \hline
+\endfirsthead
+\hline
+\textbf{Fitur} & \textbf{Data sumber yang diperiksa} & \textbf{Dokumen di COA} & \textbf{Status} & \textbf{Catatan hasil pemeriksaan}\\ \hline
+\endhead
+Sales Invoice & 128 invoice tidak batal; 146 jurnal pada GL. & 0 & Tidak sesuai & Dokumen Sales Invoice belum tercermin di COA pada snapshot pemeriksaan.\\ \hline
+Pelunasan & 48 invoice berstatus lunas/parsial. & 0 & Tidak sesuai & Tidak ditemukan dokumen pelunasan pada COA.\\ \hline
+Receive Item & Modul sumber saat pemeriksaan memuat 1 data RI. & 9 & Perlu cek & Terdapat 9 dokumen RI di COA yang tidak ditemukan pada daftar modul sumber saat pemeriksaan.\\ \hline
+Purchase Invoice & 9 jurnal pada GL. & 2 & Perlu cek & Dua dokumen tercatat di COA; nomor dokumen berbeda dari pasangan pada GL tetapi dapat dicocokkan melalui tanggal dan nominal.\\ \hline
+Purchase Payment & 7 pembayaran berstatus transferred/partially transferred. & 0 & Tidak sesuai & Belum ditemukan jurnal terkait pada COA.\\ \hline
+Purchase Return & 15 retur processed dari 19 data retur. & 4 & Perlu cek & Empat dokumen tercatat, tetapi ditemukan ketidaksesuaian pada posisi akun HPP dan isi jurnal.\\ \hline
+Kas Kecil & 2 jurnal Kas Kecil pada GL. & 0 & Tidak sesuai & Tidak ditemukan dokumen terkait pada COA.\\ \hline
+Jurnal Voucher & 8 jurnal manual pada GL. & 0 & Tidak sesuai & Tidak ditemukan dokumen jurnal voucher pada COA.\\ \hline
+Pelunasan Marketplace & Belum dikembangkan. & -- & Belum dikembangkan & Tidak menjadi objek pemeriksaan.\\ \hline
+Adjustment & Menu belum tersedia/belum dikembangkan. & -- & Belum dikembangkan & Tidak menjadi objek pemeriksaan.\\ \hline
+\end{longtable}
+
+Di luar daftar fitur utama, dokumen juga mencatat 6 jurnal penyusutan aset pada GL dengan 1 dokumen yang ditemukan pada COA, serta 19 jurnal pembelian aset pada GL tanpa dokumen yang ditemukan pada COA. Informasi tersebut dicatat sebagai temuan tambahan dan tidak digabungkan ke dalam sepuluh fitur utama pada tabel \parencite{dbklikcoa2026}.
+
+Perbedaan jumlah dokumen tidak secara otomatis menjelaskan penyebab teknisnya. Temuan tersebut menunjukkan lokasi ketidaksesuaian yang perlu ditelusuri lebih lanjut, misalnya proses pemicu posting, pemetaan sumber transaksi, filter status, atau hubungan identitas dokumen. Penentuan akar masalah dan perubahan kode tetap memerlukan analisis bersama programmer dan pemilik proses.
+
+\subsection{Pemeriksaan Ketepatan Akun dan Posisi Debit/Kredit}
+Pemeriksaan ketepatan akun dilakukan dengan membandingkan setiap baris jurnal COA terhadap pemetaan jurnal Accurate yang diberikan sebagai acuan. Dokumen mencatat 66 baris jurnal diperiksa. Akun yang digunakan pada baris Receive Item, Purchase Invoice, dan Purchase Return pada umumnya sesuai dengan kode akun dalam pemetaan, tetapi ditemukan empat baris Purchase Return dengan posisi Debit/Kredit yang tidak sesuai \parencite{dbklikcoa2026}.
+
+Keempat baris tersebut berkaitan dengan akun Harga Pokok Penjualan (HPP). Pada COA, akun HPP dicatat di sisi Debit, sedangkan pemetaan acuan menempatkannya di sisi Kredit. Keempat dokumen Purchase Return yang diperiksa juga menunjukkan nilai Debit HPP sama dengan nilai Kredit PPN Masukan. Akumulasi nilai HPP yang bertambah dari pola tersebut tercatat sebesar Rp3.388.350. Temuan ini penting karena jurnal yang seimbang belum tentu telah menggunakan akun dan posisi yang tepat.
+
+\subsection{Pemeriksaan Asal-usul dan Status Dokumen}
+Keterlacakan diperiksa dengan menelusuri nomor dokumen COA ke modul sumber atau GL. Hasil pemeriksaan menunjukkan sembilan dokumen Receive Item yang tercatat di COA tidak ditemukan pada modul Received Item yang tersedia pada saat pemeriksaan. Dua dokumen Purchase Invoice di COA dapat dicocokkan dengan jurnal GL berdasarkan tanggal dan nominal, tetapi nomor dokumennya berbeda. Kondisi tersebut berpotensi menyulitkan pengguna ketika melakukan penelusuran dokumen.
+
+Pemeriksaan status juga menemukan satu dokumen Purchase Return yang berstatus \textit{draft} pada modul sumber, tetapi jurnalnya telah tercatat pada COA tanpa pembatalan. Tiga dokumen Purchase Return lainnya berstatus \textit{processed} dan memiliki jurnal pada COA. Temuan ini menunjukkan perlunya pemeriksaan konsistensi antara status dokumen sumber dan status posting jurnal \parencite{dbklikcoa2026}.
+
+\subsection{Pemeriksaan Kesamaan COA dan General Ledger}
+Perbandingan jumlah dokumen antara COA dan GL menunjukkan perbedaan pada beberapa sumber transaksi. Contohnya, Sales Invoice tercatat sebanyak 146 jurnal pada GL dan tidak ditemukan pada COA; Purchase Invoice tercatat 9 jurnal pada GL dan 2 dokumen pada COA; Purchase Return tercatat 3 jurnal pada GL dan 4 dokumen pada COA; sedangkan Receive Item tercatat 9 dokumen pada COA dan tidak ditemukan pada GL. Perbedaan ini menjadi dasar untuk menelusuri apakah proses integrasi telah berjalan konsisten \parencite{dbklikcoa2026}.
+
+Selain jumlah dokumen, isi jurnal Purchase Return juga dibandingkan. Tiga dokumen yang memiliki pasangan pada GL menunjukkan perbedaan isi jurnal antara GL dan COA. Dengan demikian, rekonsiliasi perlu membandingkan rincian akun dan nominal, bukan hanya jumlah dokumen.
+
+\subsection{Pemeriksaan General Ledger sebagai Sumber COA}
+Sebanyak 193 jurnal pada GL diperiksa keseimbangannya dan seluruhnya tercatat seimbang. Namun, keseimbangan tersebut tidak berarti seluruh jurnal sudah sesuai dengan pemetaan atau menggunakan akun yang valid. Pemeriksaan menemukan beberapa baris Journal Voucher menggunakan akun yang tidak lagi tersedia atau tidak memiliki kode akun, serta satu jurnal menggunakan akun bertipe Header. Dokumen juga mencatat peringatan sistem terkait baris akun yang sudah tidak aktif, terhapus, atau tidak valid \parencite{dbklikcoa2026}.
+
+Pada kelompok Sales Invoice, 118 dari 146 jurnal GL hanya memuat akun Piutang, PPN, dan Penjualan, sedangkan komponen HPP dan pengurangan Persediaan tidak tercatat. Sebanyak 28 jurnal lainnya mengikuti pola pemetaan yang diperiksa. Pada Sales Return, dua jurnal yang diperiksa memiliki posisi Debit/Kredit yang sesuai, tetapi menggunakan akun retur 42.00 sementara pemetaan acuan menggunakan 42.30. Pada Purchase Invoice, sembilan dari sembilan jurnal sesuai dengan pemetaan. Pada Purchase Return, tiga dari tiga jurnal GL belum memuat seluruh akun yang tercantum dalam pemetaan, terutama akun HPP dan PPN Masukan \parencite{dbklikcoa2026}.
+
+\section{Pembahasan Temuan dan Dampak}
+Hasil pemeriksaan menunjukkan bahwa kualitas integrasi COA perlu dinilai melalui beberapa dimensi. Pertama, ketepatan saldo dan keseimbangan jurnal diperlukan untuk menjaga keandalan angka. Kedua, kelengkapan integrasi diperlukan agar transaksi yang berasal dari modul sumber dapat ditelusuri pada COA. Ketiga, ketepatan akun dan posisi Debit/Kredit diperlukan agar klasifikasi transaksi tidak keliru. Keempat, kesamaan identitas dan status dokumen diperlukan agar pengguna dapat menelusuri asal transaksi.
+
+Temuan pada Purchase Return memperlihatkan bahwa jurnal dapat tetap seimbang meskipun salah satu akun ditempatkan pada sisi yang tidak sesuai dengan pemetaan. Hal tersebut menunjukkan bahwa pemeriksaan keseimbangan Debit dan Kredit harus dilengkapi dengan pemeriksaan aturan bisnis dan pemetaan akun. Temuan perbedaan nomor dokumen dan dokumen yang tidak ditemukan pada modul sumber juga memperlihatkan pentingnya identitas transaksi yang konsisten.
+
+Pemeriksaan pada dokumen pendukung bersifat snapshot lingkungan \textit{staging} pada tanggal tertentu. Oleh karena itu, temuan tidak dapat langsung dinyatakan sebagai kondisi akhir sistem, kondisi produksi, atau status setelah perbaikan. Temuan perlu dikonfirmasi kepada pemilik proses dan tim pengembang, kemudian ditindaklanjuti melalui tiket atau daftar isu yang disepakati.
+
+\section{Rekomendasi Tindak Lanjut Tugas Khusus}
+Berdasarkan temuan yang dicatat, tindak lanjut yang dapat diprioritaskan adalah:
+\begin{enumerate}
+\item Menelusuri penyebab transaksi Sales Invoice, Pelunasan, Purchase Payment, Kas Kecil, dan Jurnal Voucher yang belum tercermin pada COA.
+\item Memeriksa pemetaan jurnal Purchase Return, khususnya posisi akun HPP dan pencatatan PPN Masukan.
+\item Meninjau hubungan identitas dokumen antara modul sumber, COA, dan GL agar nomor dokumen dapat ditelusuri secara konsisten.
+\item Memeriksa sinkronisasi status dokumen dengan status posting atau pembatalan jurnal.
+\item Memastikan jurnal GL menggunakan akun yang valid dan dapat diposting sesuai aturan tipe akun.
+\item Memeriksa presisi dan pembulatan nominal untuk akun dengan nilai saldo sangat besar.
+\item Menyiapkan pengujian ulang setelah perbaikan dan memperbarui status temuan berdasarkan hasil aktual.
+\end{enumerate}
+
+Rekomendasi tersebut merupakan usulan berdasarkan hasil pemeriksaan, bukan pernyataan bahwa perbaikan telah dilaksanakan. Status penyelesaian setiap temuan perlu diisi berdasarkan hasil konfirmasi dan pengujian ulang.
+
+\section{Keluaran Tugas Khusus}
+Keluaran yang dapat ditunjukkan dari rangkaian pekerjaan analisis dan pemeriksaan meliputi dokumen kebutuhan dan PRD, flowchart yang divalidasi, timeline serta daftar pekerjaan, test case, hasil pengujian, dan dokumen pemeriksaan integrasi COA pada staging. Dokumen pemeriksaan staging yang menjadi sumber ringkasan tugas khusus ini terdiri atas 66 halaman dan menyertakan bukti yang dapat ditinjau ulang \parencite{dbklikcoa2026}.
+
+Untuk kepentingan pelaporan akademik, lampiran yang dimasukkan perlu disanitasi dan memperoleh izin perusahaan. Data transaksi, identitas akun, nomor dokumen, alamat sistem internal, tangkapan layar, dan respons server tidak boleh dipublikasikan apabila termasuk informasi rahasia perusahaan.
