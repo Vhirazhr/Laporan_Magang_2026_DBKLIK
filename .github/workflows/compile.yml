@@ -1,0 +1,47 @@
+name: Compile LaTeX report
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile PDF with XeLaTeX and Biber
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          latexmk_use_xelatex: true
+          latexmk_shell_escape: false
+          args: -interaction=nonstopmode -file-line-error -outdir=output
+          extra_system_packages: "make"
+
+      - name: Install Pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+
+      - name: Export editable Word document
+        run: |
+          mkdir -p output
+          make word
+
+      - name: Rename PDF output
+        run: |
+          cp output/main.pdf output/Laporan_Magang_2026_DBKLIK.pdf
+
+      - name: Upload PDF and DOCX
+        uses: actions/upload-artifact@v4
+        with:
+          name: Laporan-Magang-2026-DBKLIK
+          path: |
+            output/Laporan_Magang_2026_DBKLIK.pdf
+            output/Laporan_Magang_2026_DBKLIK.docx
+          if-no-files-found: error
