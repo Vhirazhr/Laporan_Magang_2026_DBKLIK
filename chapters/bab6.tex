@@ -1,34 +1,41 @@
 \chapter{KESIMPULAN DAN SARAN}
+
 \section{Kesimpulan}
-Berdasarkan pelaksanaan Magang Industri, kesimpulan yang dapat disampaikan adalah sebagai berikut.
+Berdasarkan pelaksanaan Magang Industri dan pembahasan pekerjaan analisis serta pemeriksaan fitur COA, kesimpulan yang dapat disampaikan adalah sebagai berikut.
+
 \begin{enumerate}
-\item Kegiatan magang memberikan pengalaman menjalankan peran Intern System Analyst dalam proses analisis dan dukungan pengembangan fitur COA.
-\item Analisis kebutuhan dilakukan melalui wawancara pengguna, kemudian diterjemahkan ke dalam flowchart dan PRD yang digunakan sebagai dokumentasi pengembangan.
-\item Penulis terlibat dalam koordinasi dengan programmer melalui briefing, penyusunan timeline, dan pemantauan daftar pekerjaan.
-\item Pengujian dilakukan melalui penyusunan test case, manual testing, dan automation testing untuk memeriksa kesesuaian fungsi dengan kebutuhan.
-\item Hasil pengembangan dipresentasikan kepada pengguna. Persetujuan pengguna menjadi dasar tindak lanjut penerapan ke main/production, sedangkan fitur yang belum disetujui tetap berada di staging untuk perbaikan.
+\item Pelaksanaan magang memberikan pengalaman menjalankan peran Intern System Analyst yang menghubungkan kebutuhan pengguna dengan proses pengembangan perangkat lunak. Pekerjaan tidak berhenti pada pencatatan kebutuhan, tetapi berlanjut hingga koordinasi implementasi, pengujian, presentasi, dan tindak lanjut persetujuan pengguna.
+\item Proses analisis kebutuhan dilakukan melalui wawancara pengguna, pengolahan requirement, penyusunan flowchart, dan validasi alur. PRD kemudian disusun sebagai dokumentasi yang menjadi acuan programmer dan penguji.
+\item Koordinasi pengembangan dilakukan melalui briefing kepada programmer, penyusunan timeline, serta pemantauan daftar tugas. Daftar pekerjaan digunakan untuk melihat progres dan cakupan pekerjaan, bukan untuk menilai kinerja individu programmer.
+\item Pengujian dilakukan melalui penyusunan test case, manual testing, dan automation testing. Hasil pengujian perlu dibandingkan dengan kriteria penerimaan dan didokumentasikan agar temuan dapat ditindaklanjuti.
+\item Dokumen pemeriksaan integrasi COA pada lingkungan staging tanggal 5 November 2026 mencakup 31 butir dalam enam kelompok pemeriksaan. Ringkasannya mencatat 8 butir sesuai, 13 tidak sesuai, 7 perlu pemeriksaan lebih lanjut, 1 belum dapat dibuktikan, dan 2 belum dikembangkan.
+\item Pemeriksaan tersebut menunjukkan bahwa keseimbangan Debit dan Kredit belum cukup untuk menyatakan integrasi telah benar. Ketepatan akun, posisi Debit/Kredit, kelengkapan transaksi, keterlacakan nomor dokumen, status transaksi, dan kesesuaian dengan GL juga perlu diperiksa.
+\item Persetujuan pengguna merupakan bagian penting sebelum fitur dilanjutkan ke main sesuai prosedur perusahaan. Fitur yang belum disetujui perlu tetap berada di staging untuk diperbaiki dan diuji kembali.
 \end{enumerate}
 
 \section{Saran}
 \subsection{Bagi Perusahaan}
 \begin{enumerate}
-\item Mempertahankan proses pengumpulan dan validasi kebutuhan sebelum implementasi.
-\item Mengelola perubahan flowchart dan PRD dengan riwayat versi.
-\item Menghubungkan kebutuhan, task, dan test case agar proses pengembangan mudah ditelusuri.
-\item Mendokumentasikan hasil pengujian dan persetujuan pengguna secara konsisten.
+\item Menetapkan format requirement gathering dan mekanisme persetujuan kebutuhan agar setiap kebutuhan memiliki sumber, status, dan kriteria penerimaan yang jelas.
+\item Mengelola perubahan flowchart dan PRD menggunakan kontrol versi sehingga programmer dan penguji selalu merujuk pada dokumen yang sama.
+\item Menggunakan matriks keterlacakan antara kebutuhan, task programmer, test case, dan hasil pengujian.
+\item Melakukan rekonsiliasi COA dengan modul sumber dan GL yang mencakup jumlah dokumen, identitas dokumen, status, akun, posisi Debit/Kredit, serta nominal.
+\item Menindaklanjuti temuan pemeriksaan staging melalui daftar isu yang memiliki prioritas, penanggung jawab, status, dan bukti pengujian ulang.
+\item Menetapkan checklist persetujuan pengguna dan kesiapan rilis sebelum fitur dilanjutkan ke main.
 \end{enumerate}
 
 \subsection{Bagi Mahasiswa}
 \begin{enumerate}
-\item Meningkatkan kemampuan wawancara dan komunikasi kebutuhan dengan pengguna.
-\item Memperdalam kemampuan analisis proses bisnis dan penyusunan dokumentasi sistem.
-\item Meningkatkan pemahaman mengenai perancangan test case dan pengujian perangkat lunak.
-\item Mengembangkan kemampuan koordinasi dan pengelolaan pekerjaan dalam tim.
+\item Meningkatkan kemampuan menggali kebutuhan melalui wawancara dan mengubah informasi operasional menjadi requirement yang dapat diuji.
+\item Memperdalam kemampuan pemodelan proses, penyusunan PRD, serta pengelolaan perubahan kebutuhan.
+\item Mengembangkan kemampuan menyusun test case, menganalisis hasil aktual, dan melakukan pengujian regresi.
+\item Meningkatkan pemahaman mengenai sistem informasi akuntansi, struktur COA, pemetaan akun, dan hubungan COA dengan GL.
+\item Membiasakan dokumentasi keputusan, perubahan, temuan, dan persetujuan secara sistematis.
 \end{enumerate}
 
 \subsection{Bagi Institusi Pendidikan}
 \begin{enumerate}
-\item Memperkuat pembelajaran analisis dan perancangan sistem berbasis studi kasus industri.
-\item Memberikan praktik dokumentasi kebutuhan dan pengujian perangkat lunak.
-\item Mendorong mahasiswa memahami kolaborasi lintas peran dalam pengembangan sistem informasi.
+\item Memperkuat pembelajaran analisis dan perancangan sistem melalui studi kasus proses bisnis yang terintegrasi.
+\item Memberikan latihan penyusunan requirement, flowchart, PRD, test case, dan laporan pengujian berdasarkan kasus nyata.
+\item Mendorong kolaborasi pembelajaran antara analisis sistem, pengembangan perangkat lunak, pengujian, dan pemahaman domain bisnis.
 \end{enumerate}
