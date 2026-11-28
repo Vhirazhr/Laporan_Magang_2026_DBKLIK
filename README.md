@@ -1,42 +1,113 @@
-# Laporan Magang 2026 — DB Klik
+# Laporan Magang Industri 2026 — DB Klik
 
-Aplikasi laporan magang berbasis React + TypeScript untuk dokumentasi pekerjaan System Analyst pada pengembangan fitur Chart of Account (COA).
+Repository ini merupakan proyek penulisan laporan Magang Industri berbasis **LaTeX** untuk mendokumentasikan pekerjaan sebagai Intern System Analyst pada pengembangan fitur Chart of Accounts (COA).
 
-## Menjalankan secara lokal
+## Prinsip proyek
+
+- LaTeX adalah sumber utama naskah.
+- Setiap bab dan bagian awal dipisahkan ke file `.tex`.
+- PDF dihasilkan dengan XeLaTeX + Biber.
+- DOCX dapat dibuat menggunakan Pandoc sebagai format pertukaran/edit lanjutan; hasil konversi perlu diperiksa ulang tata letaknya.
+- GitHub menyimpan histori perubahan seluruh naskah.
+
+## Struktur
+
+```text
+.
+├── main.tex
+├── preamble.tex
+├── references.bib
+├── frontmatter/
+│   ├── cover.tex
+│   ├── lembar-pengesahan-lapangan.tex
+│   ├── lembar-pengesahan-kampus.tex
+│   ├── abstrak.tex
+│   ├── kata-pengantar.tex
+│   └── daftar-lampiran.tex
+├── chapters/
+│   ├── bab1.tex
+│   ├── bab2.tex
+│   ├── bab3.tex
+│   ├── bab4.tex
+│   ├── bab5.tex
+│   └── bab6.tex
+├── appendices/
+│   └── lampiran.tex
+├── figures/
+├── scripts/
+└── output/
+```
+
+## Ketentuan format
+
+Template laporan Magang Industri Politeknik Negeri Malang digunakan sebagai acuan struktur. Pengaturan LaTeX yang sudah diterapkan:
+
+- Kertas A4.
+- Times New Roman 12 pt jika font tersedia; pada runner Linux digunakan TeX Gyre Termes sebagai substitusi metrically compatible.
+- Margin kiri 4 cm; atas, kanan, dan bawah 3 cm.
+- Spasi 1,5 dan indentasi awal paragraf 1 cm.
+- Bagian awal memakai angka Romawi kecil.
+- Bagian utama memakai angka Arab.
+- Sitasi dan daftar pustaka menggunakan biblatex gaya APA.
+
+## Build lokal
+
+Persyaratan:
+- TeX Live (XeLaTeX, latexmk, Biber, paket LaTeX yang dipakai).
+- Pandoc (hanya untuk DOCX).
+- GNU Make (opsional, untuk perintah singkat).
+
+### PDF
 
 ```bash
-npm install
-npm run dev
+latexmk -xelatex -usebiber -interaction=nonstopmode -file-line-error -outdir=output main.tex
+cp output/main.pdf output/Laporan_Magang_2026_DBKLIK.pdf
 ```
 
-## Build
+Atau:
 
 ```bash
-npm run build
+make pdf
 ```
 
-## Export laporan
+### Word (DOCX)
 
-- **Word (.docx):** tombol `Export Word` menyusun dokumen Word yang dapat diedit.
-- **PDF (.pdf):** tombol `Export PDF` membuat PDF ukuran A4 langsung dari aplikasi.
-
-Lengkapi identitas, periode magang, nama pembimbing, dan bukti kegiatan sebelum laporan dikumpulkan. Naskah awal di aplikasi disusun dari uraian tugas yang sudah diberikan dan bagian yang belum diketahui sengaja diberi penanda untuk dilengkapi.
-
-## GitHub Pages
-
-Workflow GitHub Actions tersedia pada `.github/workflows/deploy.yml`. Aktifkan **Settings → Pages → Build and deployment → Source: GitHub Actions**. Setelah workflow berhasil, aplikasi dapat dibuka di:
-
-`https://vhirazhr.github.io/Laporan_Magang_2026_DBKLIK/`
-
-Untuk embed ke situs lain:
-
-```html
-<iframe
-  src="https://vhirazhr.github.io/Laporan_Magang_2026_DBKLIK/"
-  width="100%"
-  height="900"
-  style="border:0;"
-  loading="lazy"
-  title="Laporan Magang DB Klik 2026"
-></iframe>
+```bash
+make word
 ```
+
+Konversi DOCX melalui Pandoc adalah konversi dari sumber LaTeX, bukan jaminan tata letak identik dengan PDF. Periksa kembali tabel, diagram, nomor halaman, dan halaman pengesahan setelah konversi.
+
+### Bersihkan file hasil compile
+
+```bash
+make clean
+```
+
+## GitHub Actions
+
+Workflow `.github/workflows/compile.yml` menjalankan kompilasi PDF dan konversi DOCX ketika ada push ke branch `main`, lalu mengunggah keduanya sebagai artifact workflow.
+
+Untuk mengunduh hasil:
+1. Buka tab **Actions**.
+2. Pilih workflow **Compile LaTeX report**.
+3. Buka run terbaru yang berhasil.
+4. Unduh artifact `Laporan-Magang-2026-DBKLIK`.
+
+## Bagian yang harus dilengkapi
+
+Naskah awal menggunakan placeholder karena informasi berikut belum diberikan:
+- Nama lengkap, NIM, program studi, dan periode magang.
+- Nama, alamat, profil, visi-misi, struktur organisasi, dan aspek manajemen perusahaan.
+- Nama sistem tempat fitur COA dikembangkan.
+- Logbook bertanggal dan rincian aktivitas harian.
+- Rincian kebutuhan dan perilaku aktual fitur COA.
+- Detail PRD, jumlah test case, hasil pass/fail, temuan dan tindak lanjut.
+- Status persetujuan user dan deployment akhir.
+- Nama pembimbing, koordinator program studi, dosen pembimbing, dan ketua jurusan.
+
+Jangan mengisi informasi yang belum diverifikasi dengan asumsi. Lampirkan hanya dokumentasi yang diizinkan perusahaan; samarkan data pelanggan, transaksi, kredensial, dan informasi internal yang bersifat rahasia.
+
+## Catatan
+
+BAB V pada template merupakan tugas khusus (opsional). Dalam proyek ini BAB V dipakai untuk membahas pekerjaan khusus fitur COA. Sesuaikan penomoran apabila arahan pembimbing berbeda.
