@@ -84,6 +84,34 @@ Konversi DOCX melalui Pandoc adalah konversi dari sumber LaTeX, bukan jaminan ta
 make clean
 ```
 
+
+## Build di Windows (CMD) tanpa Make dan Perl
+
+Jika perintah `make` tidak dikenali atau `latexmk` meminta Perl, gunakan skrip berikut dari folder utama repository:
+
+```cmd
+build-pdf.bat
+```
+
+Skrip ini menjalankan XeLaTeX, Biber, lalu XeLaTeX dua kali untuk memperbarui referensi dan daftar isi. Skrip tidak memerlukan GNU Make maupun Perl. Tetap diperlukan MiKTeX/TeX Live yang menyediakan `xelatex` dan `biber`.
+
+Periksa ketersediaan program:
+
+```cmd
+xelatex --version
+biber --version
+```
+
+Jika `biber` belum dikenali, buka MiKTeX Console → Packages, cari paket `biber`, lalu install. Tutup dan buka kembali CMD setelah perubahan instalasi/PATH.
+
+PDF hasil build berada di:
+
+```text
+output\\Laporan_Magang_2026_DBKLIK.pdf
+```
+
+Untuk menggunakan `latexmk` di Windows, install Perl (misalnya Strawberry Perl) dan pastikan folder `perl.exe` masuk ke PATH. Cara ini opsional karena `build-pdf.bat` tidak menggunakan latexmk.
+
 ## GitHub Actions
 
 Workflow `.github/workflows/compile.yml` menjalankan kompilasi PDF dan konversi DOCX ketika ada push ke branch `main`, lalu mengunggah keduanya sebagai artifact workflow.
