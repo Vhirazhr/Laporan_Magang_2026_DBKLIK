@@ -128,6 +128,31 @@ Sebanyak 193 jurnal pada GL diperiksa keseimbangannya dan seluruhnya tercatat se
 
 Pada kelompok Sales Invoice, 118 dari 146 jurnal GL hanya memuat akun Piutang, PPN, dan Penjualan, sedangkan komponen HPP dan pengurangan Persediaan tidak tercatat. Sebanyak 28 jurnal lainnya mengikuti pola pemetaan yang diperiksa. Pada Sales Return, dua jurnal yang diperiksa memiliki posisi Debit/Kredit yang sesuai, tetapi menggunakan akun retur 42.00 sementara pemetaan acuan menggunakan 42.30. Pada Purchase Invoice, sembilan dari sembilan jurnal sesuai dengan pemetaan. Pada Purchase Return, tiga dari tiga jurnal GL belum memuat seluruh akun yang tercantum dalam pemetaan, terutama akun HPP dan PPN Masukan \parencite{dbklikcoa2026}.
 
+\section{Matriks Skenario Pemeriksaan}
+Tabel~\ref{tab:matriks-skenario-coa} menyajikan contoh skenario pemeriksaan yang dapat ditelusuri dari kriteria dan temuan pada dokumen pemeriksaan staging. Tabel ini merupakan pemetaan analitis untuk memperjelas hubungan antara tujuan pemeriksaan, hasil yang diharapkan, dan hasil yang tercatat pada snapshot. Tabel ini tidak menggantikan dokumen test case resmi maupun bukti eksekusi automation testing yang perlu dilampirkan secara terpisah.
+
+\begin{longtable}{|p{2.1cm}|p{3.2cm}|p{3.3cm}|p{4.1cm}|}
+\caption{Matriks skenario pemeriksaan COA berdasarkan dokumen staging}\label{tab:matriks-skenario-coa}\\
+\hline
+\textbf{Area} & \textbf{Tujuan pemeriksaan} & \textbf{Hasil yang diharapkan} & \textbf{Hasil pada dokumen staging}\\ \hline
+\endfirsthead
+\hline
+\textbf{Area} & \textbf{Tujuan pemeriksaan} & \textbf{Hasil yang diharapkan} & \textbf{Hasil pada dokumen staging}\\ \hline
+\endhead
+Saldo akun & Membandingkan saldo akhir tampilan dengan perhitungan dari saldo awal dan histori. & Saldo hasil hitung ulang sama dengan saldo COA sesuai saldo normal akun. & 12 dari 13 akun cocok; satu akun uji memiliki selisih Rp0,01 pada nilai saldo yang sangat besar.\\ \hline
+Keseimbangan jurnal & Memeriksa total Debit dan Kredit setiap dokumen. & Total Debit sama dengan total Kredit. & 24 dari 24 dokumen yang diperiksa seimbang.\\ \hline
+Duplikasi & Memeriksa apakah baris transaksi tercatat lebih dari satu kali. & Setiap baris transaksi hanya tercatat satu kali. & Tidak ditemukan baris ganda pada 24 dokumen yang diperiksa.\\ \hline
+Integrasi Sales Invoice & Membandingkan jumlah jurnal Sales Invoice di GL dengan dokumen pada COA. & Transaksi yang memenuhi ketentuan tercermin pada COA. & Terdapat 146 jurnal pada GL dan 0 dokumen pada COA.\\ \hline
+Integrasi Purchase Invoice & Membandingkan jumlah dokumen dan identitas transaksi pada GL dengan COA. & Dokumen dapat ditelusuri dengan identitas yang konsisten. & Terdapat 9 jurnal pada GL dan 2 dokumen pada COA; nomor dokumen pasangan berbeda.\\ \hline
+Pemetaan Purchase Return & Membandingkan akun dan posisi Debit/Kredit terhadap pemetaan acuan. & Akun HPP dan PPN berada pada sisi sesuai pemetaan. & Empat baris HPP pada COA berada di sisi Debit, sedangkan acuan menempatkannya di sisi Kredit.\\ \hline
+Keterlacakan Receive Item & Menelusuri dokumen COA ke modul Received Item. & Setiap dokumen COA memiliki dokumen sumber yang dapat ditemukan. & Sembilan dokumen COA tidak ditemukan pada daftar modul sumber yang tersedia saat pemeriksaan.\\ \hline
+Konsistensi status & Membandingkan status dokumen sumber dengan status posting jurnal. & Dokumen draft tidak memiliki jurnal aktif yang memengaruhi saldo. & Satu dokumen Purchase Return berstatus draft tercatat memiliki jurnal COA tanpa pembatalan.\\ \hline
+Validitas akun GL & Memeriksa apakah jurnal menggunakan akun COA yang valid dan dapat diposting. & Baris jurnal menggunakan akun yang tersedia dan bertipe Detail sesuai aturan. & Ditemukan enam baris Journal Voucher tanpa kode akun serta satu jurnal ke akun Header.\\ \hline
+Keseimbangan GL & Memeriksa keseimbangan jurnal pada GL. & Setiap jurnal memiliki total Debit sama dengan total Kredit. & Sebanyak 193 jurnal yang diperiksa tercatat seimbang.\\ \hline
+\end{longtable}
+
+Skenario di atas memperlihatkan bahwa hasil pemeriksaan perlu memuat dua lapisan. Lapisan pertama memeriksa integritas dasar seperti keseimbangan dan duplikasi. Lapisan kedua memeriksa kesesuaian bisnis seperti integrasi antarfitur, pemetaan akun, identitas dokumen, dan status transaksi. Kedua lapisan diperlukan karena lolosnya pemeriksaan dasar belum menjamin seluruh proses akuntansi telah sesuai \parencite{dbklikcoa2026}.
+
 \section{Pembahasan Temuan dan Dampak}
 Hasil pemeriksaan menunjukkan bahwa kualitas integrasi COA perlu dinilai melalui beberapa dimensi. Pertama, ketepatan saldo dan keseimbangan jurnal diperlukan untuk menjaga keandalan angka. Kedua, kelengkapan integrasi diperlukan agar transaksi yang berasal dari modul sumber dapat ditelusuri pada COA. Ketiga, ketepatan akun dan posisi Debit/Kredit diperlukan agar klasifikasi transaksi tidak keliru. Keempat, kesamaan identitas dan status dokumen diperlukan agar pengguna dapat menelusuri asal transaksi.
 
