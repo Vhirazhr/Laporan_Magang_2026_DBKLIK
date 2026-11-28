@@ -1,20 +1,46 @@
 \chapter{REKOMENDASI}
-Berdasarkan alur kerja yang dibahas pada Bab III, rekomendasi berikut disusun sebagai usulan perbaikan yang dapat dipertimbangkan perusahaan. Rekomendasi bukan pernyataan bahwa seluruh kendala tersebut telah terjadi, melainkan langkah penguatan proses yang relevan dengan alur kerja yang diamati.
 
-\section{Standardisasi Requirement Gathering}
-Perusahaan dapat menggunakan format pencatatan kebutuhan yang memuat tujuan, aktor, proses saat ini, kebutuhan fungsional, aturan bisnis, kondisi khusus, dan kriteria penerimaan. Catatan hasil wawancara sebaiknya dikonfirmasi kembali kepada pengguna untuk mengurangi perbedaan interpretasi.
+Rekomendasi disusun berdasarkan alur kerja yang diuraikan pada Bab III dan hasil pemeriksaan integrasi COA pada lingkungan \textit{staging} yang tersedia sebagai dokumen pendukung. Rekomendasi diarahkan agar kebutuhan pengguna lebih mudah ditelusuri, implementasi dapat diperiksa berdasarkan kriteria yang jelas, dan keputusan penerapan didukung bukti pengujian. Rekomendasi berikut merupakan usulan perbaikan; pelaksanaannya perlu disepakati dengan pembimbing dan pemilik proses di perusahaan.
 
-\section{Pengendalian Perubahan Flowchart dan PRD}
-Setiap perubahan pada alur dan kebutuhan sebaiknya dicatat melalui riwayat versi, tanggal perubahan, alasan perubahan, dan pihak yang menyetujui. Dengan demikian, programmer dapat merujuk pada spesifikasi yang berlaku.
+\section{Standardisasi Pengumpulan dan Validasi Kebutuhan}
+Pengumpulan kebutuhan sebaiknya menggunakan format wawancara atau lembar requirement yang memuat tujuan, aktor, kondisi awal, alur utama, alur alternatif, data masukan, hasil yang diharapkan, aturan bisnis, serta kriteria penerimaan. Setelah wawancara, ringkasan kebutuhan perlu dikonfirmasi kepada pengguna. Kebutuhan yang belum memperoleh jawaban harus diberi status terbuka agar tidak berubah menjadi asumsi yang dianggap sudah disetujui. Langkah ini membantu menjaga kualitas informasi kebutuhan sebagaimana ditekankan dalam rekayasa kebutuhan \parencite{iso29148}.
 
-\section{Keterlacakan Kebutuhan, Task, dan Test Case}
-Perusahaan dapat menggunakan matriks keterlacakan sederhana yang menghubungkan setiap kebutuhan dengan task implementasi dan test case. Pendekatan ini membantu memastikan bahwa kebutuhan yang disepakati telah memiliki rencana implementasi dan pengujian.
+\section{Pengendalian Versi Flowchart dan PRD}
+Flowchart dan PRD perlu memiliki nomor versi, tanggal perubahan, penyusun, ringkasan perubahan, dan status persetujuan. Ketika pengguna meminta perubahan, bagian kebutuhan yang terdampak perlu ditinjau kembali bersama programmer dan penguji. Dokumen yang telah disetujui dapat ditetapkan sebagai baseline sehingga seluruh pihak memiliki acuan yang sama.
 
-\section{Penguatan Timeline dan Pemantauan}
-Timeline sebaiknya mencantumkan aktivitas, penanggung jawab, target, status, dependensi, dan catatan kendala. Pemantauan dilakukan secara berkala agar hambatan dapat dikomunikasikan lebih awal. Daftar tugas digunakan untuk memantau penyelesaian pekerjaan, bukan memberi penilaian personal tanpa mekanisme evaluasi yang ditetapkan perusahaan.
+\section{Penerapan Matriks Keterlacakan}
+Perusahaan dapat menggunakan matriks keterlacakan yang menghubungkan kebutuhan pengguna dengan elemen flowchart, bagian PRD, task programmer, test case, dan hasil pengujian. Dengan cara tersebut, setiap kebutuhan dapat ditelusuri hingga bukti pemeriksaannya. Kebutuhan yang belum memiliki test case dapat ditandai sebagai pekerjaan yang belum lengkap. Keterlacakan juga membantu menentukan skenario regresi ketika terjadi perubahan \parencite{iso29148,istqbctfl}.
 
-\section{Dokumentasi Hasil Pengujian}
-Setiap test case sebaiknya mencatat prasyarat, data uji, langkah, hasil yang diharapkan, hasil aktual, status, dan bukti pendukung. Temuan pengujian perlu dikaitkan dengan kebutuhan atau task terkait agar proses perbaikan dapat ditelusuri.
+\section{Validasi Pemetaan Akun dan Jurnal}
+Untuk fitur COA, aturan pemetaan transaksi perlu didokumentasikan berdasarkan sumber yang disepakati oleh pihak yang berwenang. Dokumentasi setidaknya mencakup jenis transaksi, akun yang digunakan, posisi Debit/Kredit, aturan pembatalan, dan kondisi dokumen yang dapat diposting. Pemetaan tersebut perlu diperiksa pada setiap jenis transaksi, bukan hanya memastikan bahwa jumlah Debit sama dengan jumlah Kredit. Jurnal yang seimbang masih dapat memiliki akun atau posisi yang tidak tepat.
 
-\section{Checklist Persetujuan dan Penerapan}
-Sebelum fitur dilanjutkan ke main/production, checklist dapat mencakup status test case, temuan yang belum terselesaikan, hasil presentasi, persetujuan pengguna, serta kesiapan penerapan. Jika persetujuan belum diberikan, fitur tetap berada di staging sesuai alur yang dijelaskan.
+\section{Rekonsiliasi COA dengan Modul Sumber dan General Ledger}
+Pemeriksaan integrasi sebaiknya membandingkan jumlah dokumen, identitas dokumen, status, tanggal, nominal, serta rincian akun antara modul sumber, COA, dan GL. Perbedaan jumlah dokumen harus dapat ditelusuri apakah disebabkan oleh dokumen yang belum dikirim, pembatalan, duplikasi, atau perbedaan identitas dokumen. Pemeriksaan rekonsiliasi dapat dijalankan sebagai checklist pada setiap siklus pengujian dan sebelum rilis.
+
+\section{Penguatan Test Case dan Automation Testing}
+Test case perlu mencakup alur normal, kondisi batas, data tidak valid, pembatalan, pengiriman ulang, akun Header/Sub Header, akun Detail, akun tidak aktif, serta transaksi yang berasal dari setiap modul terkait. Hasil pengujian perlu mencatat hasil yang diharapkan, hasil aktual, status, bukti, dan nomor temuan. Skenario yang berulang dan stabil dapat dipertimbangkan untuk automation testing, sedangkan perubahan fungsi perlu diikuti dengan pengujian konfirmasi dan regresi \parencite{istqbctfl}.
+
+\section{Pengendalian Data Uji dan Presisi Nominal}
+Data uji perlu diberi identitas yang jelas, dipisahkan dari data yang merepresentasikan transaksi operasional, dan dibersihkan sesuai prosedur setelah pengujian. Pemeriksaan nominal perlu memperhatikan pembulatan dan presisi penyimpanan, terutama untuk nilai yang besar atau transaksi yang melibatkan pajak. Setiap selisih harus ditelusuri sumber perhitungannya sebelum dinyatakan sebagai kesalahan sistem.
+
+\section{Checklist Persetujuan dan Penerapan Fitur}
+Sebelum fitur dilanjutkan ke \textit{main}, perlu ada checklist yang memuat status kebutuhan, hasil validasi pengguna, penyelesaian test case, daftar temuan terbuka, hasil pengujian regresi, dan persetujuan pihak yang berwenang. Jika masih terdapat temuan yang belum disepakati penyelesaiannya, fitur tetap berada di \textit{staging} dan tindak lanjutnya dicatat. Mekanisme ini menjaga agar keputusan rilis tidak hanya didasarkan pada selesainya pekerjaan programmer, tetapi juga pada kesesuaian hasil dengan kebutuhan.
+
+\section{Rencana Tindak Lanjut Rekomendasi}
+Tabel~\ref{tab:rekomendasi-tindak-lanjut} menyajikan contoh tindak lanjut yang dapat dipertimbangkan perusahaan.
+
+\begin{longtable}{|p{3.0cm}|p{4.3cm}|p{3.3cm}|p{3.0cm}|}
+\caption{Usulan tindak lanjut perbaikan proses COA}\label{tab:rekomendasi-tindak-lanjut}\\
+\hline
+\textbf{Area} & \textbf{Tindakan yang disarankan} & \textbf{Keluaran} & \textbf{Indikator pemeriksaan}\\ \hline
+\endfirsthead
+\hline
+\textbf{Area} & \textbf{Tindakan yang disarankan} & \textbf{Keluaran} & \textbf{Indikator pemeriksaan}\\ \hline
+\endhead
+Kebutuhan & Menggunakan format wawancara dan konfirmasi requirement. & Requirement yang disetujui. & Setiap kebutuhan memiliki sumber dan status.\\ \hline
+Dokumentasi & Mengendalikan versi flowchart dan PRD. & Baseline dokumen. & Programmer dan penguji menggunakan versi yang sama.\\ \hline
+Pemetaan akun & Memeriksa akun, posisi Debit/Kredit, dan nominal untuk tiap sumber transaksi. & Matriks pemetaan jurnal. & Jurnal sesuai pemetaan yang disetujui.\\ \hline
+Integrasi & Membandingkan dokumen modul sumber, COA, dan GL. & Laporan rekonsiliasi. & Seluruh selisih memiliki penjelasan dan tindak lanjut.\\ \hline
+Pengujian & Menautkan requirement dengan test case manual dan otomatis. & Matriks keterlacakan pengujian. & Setiap kebutuhan kritis memiliki bukti pengujian.\\ \hline
+Rilis & Menerapkan checklist persetujuan pengguna dan kesiapan rilis. & Catatan persetujuan dan rilis. & Tidak ada rilis tanpa persetujuan sesuai prosedur.\\ \hline
+\end{longtable}
