@@ -1,0 +1,25 @@
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.log
+*.xdv
+
+# Generated documents
+/output/*
+!/output/.gitkeep
+
+# Local editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
