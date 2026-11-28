@@ -1,35 +1,85 @@
 \chapter{KAJIAN TEORITIS}
-Kajian teoritis memuat konsep yang relevan dengan aktivitas magang. Teori pada bab ini digunakan untuk menjelaskan dasar pelaksanaan analisis kebutuhan, pemodelan proses, dokumentasi, koordinasi pengembangan, dan pengujian perangkat lunak. Setiap uraian teoritis perlu didukung sumber yang dapat diverifikasi.
+
+Kajian teoritis memuat konsep yang berhubungan langsung dengan pekerjaan selama Magang Industri. Pembahasan disusun mulai dari analisis kebutuhan dan pemodelan proses, dilanjutkan dengan dokumentasi produk dan koordinasi pengembangan, kemudian konsep sistem informasi akuntansi, COA, GL, serta pengujian perangkat lunak. Keterkaitan antarkonsep tersebut digunakan untuk menjelaskan dasar pelaksanaan pekerjaan System Analyst pada fitur COA.
 
 \section{System Analyst}
-System Analyst berperan menganalisis kebutuhan sistem dan menerjemahkan kebutuhan pengguna menjadi spesifikasi yang dapat dipahami oleh tim teknis. Dalam kegiatan magang, peran ini diterapkan melalui wawancara pengguna, penyusunan dokumentasi kebutuhan, koordinasi dengan programmer, dan pemeriksaan hasil implementasi.
+System Analyst merupakan peran yang menjembatani kebutuhan bisnis atau pengguna dengan solusi sistem informasi. Pekerjaannya meliputi pemahaman proses yang sedang berjalan, identifikasi kebutuhan, analisis aturan bisnis, dokumentasi spesifikasi, komunikasi dengan tim pengembang, dan evaluasi kesesuaian hasil implementasi. Peran ini memerlukan kemampuan analitis dan komunikasi karena kebutuhan pengguna sering kali disampaikan dalam bentuk permasalahan operasional, bukan spesifikasi teknis yang siap diimplementasikan.
 
-\section{Rekayasa Kebutuhan dan Requirement Gathering}
-Rekayasa kebutuhan mencakup proses mengidentifikasi, menganalisis, mendokumentasikan, dan memvalidasi kebutuhan sistem. Standar ISO/IEC/IEEE 29148 membahas proses rekayasa kebutuhan serta informasi yang perlu dihasilkan sepanjang siklus hidup sistem dan perangkat lunak \parencite{iso29148}. Pengumpulan kebutuhan pada proyek COA dilakukan melalui wawancara langsung dengan pengguna untuk memahami proses, kebutuhan, aturan, dan keluaran yang diharapkan.
+Pada pengembangan fitur COA, peran System Analyst terlihat ketika hasil wawancara diterjemahkan menjadi alur, kebutuhan fungsional, kriteria penerimaan, dan skenario pengujian. Dokumentasi tersebut menjadi media komunikasi antara pengguna dan programmer sehingga pemahaman mengenai fitur tidak hanya bergantung pada penjelasan lisan.
 
-\section{Flowchart}
-\textit{Flowchart} merupakan representasi grafis yang memperlihatkan urutan aktivitas dan keputusan dalam suatu proses. Dalam pekerjaan ini, \textit{flowchart} digunakan untuk menggambarkan alur fitur COA berdasarkan hasil wawancara. Validasi kepada pengguna diperlukan agar representasi proses tidak menyimpang dari proses bisnis yang dimaksud.
+\section{Rekayasa Kebutuhan (\textit{Requirements Engineering})}
+Rekayasa kebutuhan merupakan proses untuk mengidentifikasi, menganalisis, mendokumentasikan, memvalidasi, dan mengelola kebutuhan sistem sepanjang siklus hidup pengembangan. ISO/IEC/IEEE 29148:2018 menjelaskan proses rekayasa kebutuhan dan informasi yang dihasilkan untuk sistem maupun produk perangkat lunak, termasuk karakteristik serta isi informasi kebutuhan \parencite{iso29148}.
 
-\section{Product Requirement Document}
-\textit{Product Requirement Document} (PRD) merupakan dokumen yang menjelaskan tujuan, ruang lingkup, kebutuhan, dan spesifikasi fitur. Dalam proyek COA, PRD menjadi referensi bersama bagi System Analyst, programmer, dan pengguna. Struktur dan isi PRD yang digunakan harus mengikuti dokumen aktual proyek.
+Kebutuhan yang baik perlu dapat dipahami, tidak menimbulkan banyak tafsir, dapat ditelusuri, dan dapat diverifikasi. Pada pekerjaan fitur COA, kebutuhan perlu menjelaskan siapa pengguna fungsi, data apa yang diproses, aturan akun yang berlaku, kondisi yang diperbolehkan atau ditolak, serta hasil yang harus ditampilkan sistem.
+
+\subsection{\textit{Requirement Gathering} melalui Wawancara}
+Wawancara merupakan teknik pengumpulan kebutuhan dengan meminta informasi secara langsung dari pengguna atau pihak yang memahami proses bisnis. Pertanyaan dapat diarahkan pada proses saat ini, kendala, data masukan, langkah kerja, aturan keputusan, keluaran, dan kebutuhan perbaikan. Hasil wawancara perlu dirangkum dan dikonfirmasi kembali agar interpretasi analis tidak berbeda dari maksud pengguna.
+
+Dalam penugasan ini, wawancara menjadi tahap awal untuk memperoleh pemahaman mengenai kebutuhan fitur COA. Hasilnya digunakan sebagai dasar penyusunan alur dan PRD. Informasi yang tidak dapat dipastikan melalui wawancara perlu dicatat sebagai pertanyaan terbuka, bukan langsung dianggap sebagai kebutuhan yang telah disetujui.
+
+\subsection{Validasi Kebutuhan}
+Validasi kebutuhan bertujuan memastikan dokumentasi yang disusun benar-benar merepresentasikan kebutuhan pihak yang berkepentingan. Validasi dapat dilakukan melalui pembacaan ulang dokumen, pembahasan contoh kasus, peninjauan alur, dan konfirmasi kriteria penerimaan. Pada pekerjaan ini, validasi dilakukan dengan menyampaikan \textit{flowchart} kepada pengguna sebelum alur diteruskan kepada programmer.
+
+\section{Pemodelan Proses Menggunakan \textit{Flowchart}}
+\textit{Flowchart} merupakan diagram yang menggambarkan urutan aktivitas, masukan, keluaran, dan keputusan dalam suatu proses. Simbol terminator digunakan untuk menunjukkan awal atau akhir, persegi panjang untuk aktivitas, belah ketupat untuk keputusan, dan panah untuk menunjukkan arah alur. Diagram membantu pihak yang berbeda memahami urutan proses dengan cara visual.
+
+Dalam pengembangan COA, \textit{flowchart} digunakan untuk menjelaskan perjalanan kebutuhan sejak wawancara hingga validasi, implementasi, pengujian, presentasi, dan penerapan. Diagram perlu menunjukkan titik keputusan, terutama ketika pengguna meminta revisi atau belum memberikan persetujuan. Dengan demikian, alur tidak berhenti pada proses programmer menyelesaikan tugas, tetapi juga mencakup proses pemeriksaan dan penerimaan hasil.
+
+\section{\textit{Product Requirement Document} (PRD)}
+PRD merupakan dokumen yang merangkum tujuan, ruang lingkup, kebutuhan pengguna, perilaku fitur, aturan bisnis, batasan, dan kriteria penerimaan suatu produk atau fitur. PRD berfungsi sebagai acuan bersama bagi pihak yang terlibat dalam pengembangan. Isi PRD perlu konsisten dengan hasil wawancara dan alur yang telah divalidasi.
+
+Dalam penugasan COA, PRD menjadi dokumen yang menjelaskan kebutuhan fitur secara lebih terstruktur dibandingkan catatan wawancara. Dokumen ini dapat memuat latar belakang kebutuhan, tujuan, aktor, kebutuhan fungsional, aturan validasi, kondisi alternatif, kebutuhan data, dan kriteria penerimaan. Perubahan kebutuhan perlu dicatat agar programmer dan penguji menggunakan versi spesifikasi yang sama.
+
+\section{Siklus Pengembangan Perangkat Lunak}
+Siklus pengembangan perangkat lunak mencakup aktivitas analisis, perancangan, implementasi, pengujian, penerapan, dan pemeliharaan. Aktivitas tersebut dapat berlangsung berulang ketika ditemukan perubahan kebutuhan atau ketidaksesuaian hasil. Dalam praktik yang dijalankan penulis, proses dimulai dari analisis kebutuhan dan validasi alur, dilanjutkan dengan briefing programmer, pemantauan implementasi, pengujian, dan persetujuan pengguna.
+
+Keterlibatan pengujian sejak tahap kebutuhan mendukung deteksi ketidakjelasan lebih awal. ISTQB menjelaskan bahwa aktivitas pengujian perlu disesuaikan dengan siklus pengembangan dan bahwa analisis serta perancangan pengujian dapat dimulai ketika produk kerja terkait tersedia \parencite{istqbctfl}.
 
 \section{Perencanaan dan Pemantauan Pekerjaan}
-Timeline menyajikan target waktu pelaksanaan pekerjaan, sedangkan daftar tugas memecah ruang lingkup menjadi aktivitas yang dapat dipantau. Dalam kegiatan magang, penulis menyusun jadwal dan daftar pekerjaan programmer untuk melihat progres. Aktivitas ini merupakan pemantauan penyelesaian tugas, bukan penilaian kinerja personal.
+Timeline merupakan rencana waktu yang menghubungkan aktivitas dengan target penyelesaian. Daftar tugas memecah ruang lingkup pekerjaan menjadi pekerjaan yang lebih terukur. Informasi yang umum dicatat meliputi deskripsi pekerjaan, penanggung jawab, prioritas, dependensi, target waktu, status, dan catatan hambatan.
 
-\section{Software Testing}
-Pengujian perangkat lunak dilakukan untuk memperoleh informasi mengenai kualitas dan kesesuaian sistem terhadap kebutuhan. Silabus ISTQB Foundation Level menjelaskan konsep dan proses pengujian perangkat lunak, termasuk analisis, perancangan, implementasi, dan pelaksanaan pengujian \parencite{istqbctfl}.
+Pada penugasan ini, penulis menyusun timeline dan daftar pekerjaan programmer untuk memantau progres. Daftar tersebut digunakan untuk melihat apakah pekerjaan berjalan sesuai rencana, pekerjaan apa yang belum selesai, dan bagian mana yang memerlukan klarifikasi. Pemantauan ini berbeda dari penilaian kinerja individu karena tidak digunakan untuk memberikan evaluasi personal terhadap programmer.
 
-\subsection{Test Case}
-\textit{Test case} merupakan skenario pengujian yang memuat kondisi awal, data uji, langkah pengujian, dan hasil yang diharapkan. Skenario disusun berdasarkan kebutuhan dan kriteria penerimaan yang telah didokumentasikan.
+\section{Sistem Informasi Akuntansi dan \textit{General Ledger}}
+Sistem informasi akuntansi mengolah data transaksi menjadi informasi yang dapat digunakan untuk pencatatan, pengendalian, dan pelaporan. Sistem tersebut menghubungkan aktivitas operasional dengan pencatatan akuntansi. Romney et al. menjelaskan bahwa sistem informasi akuntansi mencakup pemrosesan transaksi, pengelolaan data, pengendalian, serta sistem buku besar dan pelaporan \parencite{romney2023}.
 
-\subsection{Manual Testing}
-\textit{Manual testing} dilakukan dengan menjalankan langkah pengujian secara langsung pada aplikasi. Hasil aktual dibandingkan dengan hasil yang diharapkan dan temuan dicatat sebagai bahan tindak lanjut.
+\textit{General Ledger} merupakan kumpulan akun yang merangkum transaksi keuangan organisasi. Informasi dari berbagai proses bisnis dapat memengaruhi akun-akun pada buku besar. Oleh karena itu, konsistensi sumber transaksi, kode akun, nominal, dan sisi Debit/Kredit diperlukan agar informasi yang disajikan dapat ditelusuri dan direkonsiliasi.
 
-\subsection{Automation Testing}
-\textit{Automation testing} memanfaatkan alat atau skrip untuk menjalankan skenario pengujian secara otomatis. Pengujian otomatis dapat digunakan untuk mengulang pemeriksaan tertentu secara konsisten. Implementasinya perlu mengikuti alat dan prosedur yang benar-benar digunakan pada proyek.
+\section{\textit{Chart of Accounts} (COA)}
+COA merupakan daftar akun yang digunakan untuk mengelompokkan transaksi pada sistem akuntansi. Setiap akun umumnya memiliki kode dan nama yang merepresentasikan kelompok informasi keuangan. Struktur COA perlu memberikan tingkat rincian yang cukup agar transaksi dapat diklasifikasikan dan laporan dapat disusun sesuai kebutuhan organisasi \parencite{romney2023}.
 
-\section{User Acceptance dan Deployment}
-Presentasi hasil kepada pengguna merupakan bagian dari proses evaluasi dan penerimaan fitur. Pada alur kerja yang dijelaskan dalam kegiatan magang, persetujuan pengguna menjadi dasar untuk melanjutkan fitur ke main/production. Jika belum disetujui, fitur tetap berada di staging untuk diperbaiki dan diuji kembali. Istilah dan prosedur rilis akhir perlu disesuaikan dengan praktik aktual perusahaan.
+Dalam sistem yang diperiksa pada dokumen pendukung, akun memiliki tipe seperti \textit{Header}, \textit{Sub Header}, dan \textit{Detail}. Akun bertipe \textit{Header} atau \textit{Sub Header} berfungsi sebagai kelompok induk, sedangkan akun \textit{Detail} menjadi akun yang memiliki rincian transaksi. Pemeriksaan pada lingkungan \textit{staging} menunjukkan bahwa permintaan \textit{Account Detail} untuk akun non-\textit{Detail} ditolak oleh sistem; tetapi kemampuan sistem menolak transaksi baru pada akun tersebut belum dapat dipastikan karena tidak dilakukan transaksi uji \parencite{dbklikcoa2026}.
 
-\section{Chart of Accounts}
-\textit{Chart of Accounts} (COA) merupakan daftar akun yang disusun secara sistematis untuk mengelompokkan akun dalam pencatatan keuangan. Struktur akun, klasifikasi, aturan penomoran, serta fungsi yang tersedia pada fitur COA harus dijelaskan berdasarkan spesifikasi sistem dan kebutuhan pengguna yang sebenarnya. Bagian ini tidak mengasumsikan fungsi teknis yang belum dikonfirmasi.
+\subsection{Saldo Normal dan Perhitungan Saldo}
+Saldo akun dipengaruhi saldo awal dan transaksi Debit maupun Kredit. Untuk akun dengan saldo normal Debit, perhitungan saldo dapat dinyatakan sebagai:
+\[
+\text{Saldo Akhir}=\text{Saldo Awal}+\text{Total Debit}-\text{Total Kredit}.
+\]
+Untuk akun dengan saldo normal Kredit, perhitungannya adalah:
+\[
+\text{Saldo Akhir}=\text{Saldo Awal}+\text{Total Kredit}-\text{Total Debit}.
+\]
+Pemeriksaan saldo perlu mempertimbangkan saldo normal akun dan ketepatan presisi nominal. Perhitungan ulang tersebut digunakan dalam dokumen pemeriksaan staging untuk membandingkan saldo hasil perhitungan dengan saldo yang ditampilkan COA \parencite{dbklikcoa2026}.
+
+\subsection{Keseimbangan Jurnal}
+Dalam pencatatan berpasangan, jumlah Debit dan Kredit pada satu dokumen jurnal harus seimbang. Keseimbangan merupakan pemeriksaan dasar, tetapi jurnal yang seimbang belum tentu seluruh akun dan klasifikasinya sudah benar. Karena itu, pengujian COA perlu memeriksa keseimbangan sekaligus ketepatan kode akun, posisi Debit/Kredit, nominal, status dokumen, dan hubungan dengan sumber transaksi.
+
+\section{Integrasi Transaksi dan Keterlacakan Data}
+Integrasi transaksi merupakan proses pengiriman atau pencatatan informasi dari modul sumber ke modul akuntansi. Keterlacakan data memungkinkan suatu jurnal pada COA ditelusuri kembali ke dokumen asal, sedangkan rekonsiliasi membandingkan informasi yang seharusnya saling berhubungan, misalnya jumlah dokumen dan isi jurnal pada COA dengan GL.
+
+Pemeriksaan integrasi perlu membedakan antara transaksi yang belum dikirim, transaksi yang terkirim lebih dari sekali, transaksi yang statusnya dibatalkan, dan transaksi yang tercatat dengan nomor dokumen berbeda. Pemeriksaan juga perlu membandingkan isi jurnal dengan pemetaan akun yang menjadi acuan. Dokumen pemeriksaan staging COA menggunakan pendekatan tersebut dengan membandingkan data modul, COA, GL, serta pemetaan jurnal yang diberikan oleh System Analyst \parencite{dbklikcoa2026}.
+
+\section{Pengujian Perangkat Lunak}
+Pengujian perangkat lunak merupakan rangkaian aktivitas untuk menilai kualitas produk kerja dan memeriksa apakah sistem memenuhi kebutuhan. Pengujian tidak hanya berupa menjalankan aplikasi, tetapi juga mencakup analisis kebutuhan uji, perancangan skenario, penyiapan data, pelaksanaan, pencatatan hasil, dan pelaporan. ISTQB menempatkan pengujian sebagai kegiatan yang membantu menemukan cacat, mengevaluasi kualitas, memverifikasi pemenuhan kebutuhan, dan menyediakan informasi bagi pemangku kepentingan \parencite{istqbctfl}.
+
+\subsection{\textit{Test Case}}
+\textit{Test case} merupakan skenario pengujian yang memuat kondisi awal, data masukan, langkah pengujian, hasil yang diharapkan, dan hasil aktual. Test case disusun berdasarkan kebutuhan dan kriteria penerimaan sehingga setiap kebutuhan penting memiliki cara untuk diperiksa. Hasil pengujian dapat diberi status \textit{Pass}, \textit{Fail}, atau \textit{Blocked} disertai bukti dan catatan temuan.
+
+\subsection{\textit{Manual Testing}}
+\textit{Manual testing} dilakukan dengan menjalankan langkah pengujian secara langsung oleh penguji. Penguji memasukkan data, melakukan tindakan pada aplikasi, mengamati respons, lalu membandingkan hasil aktual dengan hasil yang diharapkan. Metode ini berguna untuk memeriksa alur penggunaan, validasi, tampilan informasi, dan kondisi yang membutuhkan pengamatan langsung.
+
+\subsection{\textit{Automation Testing}}
+\textit{Automation testing} menggunakan skrip atau alat untuk menjalankan skenario pengujian secara otomatis. Otomatisasi dapat membantu mengulang pengujian secara konsisten, terutama pada skenario regresi yang perlu dijalankan kembali setelah perubahan. Skenario otomatis tetap perlu dipelihara agar sesuai dengan perubahan kebutuhan dan perilaku sistem \parencite{istqbctfl}.
+
+\subsection{Validasi Pengguna dan Penerapan}
+Validasi pengguna dilakukan untuk memastikan hasil pengembangan sesuai dengan kebutuhan dan proses bisnis. Pada alur kerja yang dijalankan, hasil pengembangan dipresentasikan kepada pengguna. Persetujuan pengguna menjadi dasar untuk melanjutkan fitur ke lingkungan \textit{main} sesuai prosedur perusahaan. Apabila belum disetujui, fitur tetap berada di \textit{staging} untuk diperbaiki dan diuji kembali. Lingkungan \textit{staging} digunakan sebagai tempat pemeriksaan sebelum perubahan diterapkan pada lingkungan utama.
