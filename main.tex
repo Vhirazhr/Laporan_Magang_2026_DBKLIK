@@ -1,0 +1,48 @@
+\input{preamble}
+
+\begin{document}
+
+% Sampul tidak diberi nomor halaman.
+\input{frontmatter/cover}
+
+% Bagian awal menggunakan angka Romawi kecil. Sampul dihitung sebagai halaman i.
+\pagenumbering{roman}
+\setcounter{page}{2}
+\pagestyle{plain}
+
+\input{frontmatter/lembar-pengesahan-lapangan}
+\input{frontmatter/lembar-pengesahan-kampus}
+\input{frontmatter/abstrak}
+\input{frontmatter/kata-pengantar}
+
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{chapter}{DAFTAR TABEL}
+\listoftables
+\clearpage
+\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
+\listoffigures
+\clearpage
+\input{frontmatter/daftar-lampiran}
+
+% Bagian utama menggunakan angka Arab.
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\input{chapters/bab1}
+\input{chapters/bab2}
+\input{chapters/bab3}
+\input{chapters/bab4}
+\input{chapters/bab5}
+\input{chapters/bab6}
+
+\printbibliography[heading=bibintoc,title={DAFTAR PUSTAKA}]
+
+% Lampiran merupakan bagian akhir dan tidak diberi nomor halaman.
+\clearpage
+\pagenumbering{gobble}
+\pagestyle{empty}
+\input{appendices/lampiran}
+
+\end{document}
