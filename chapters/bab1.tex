@@ -1,59 +1,88 @@
 \chapter{PENDAHULUAN}
-\section{Profil Perusahaan}
-[Nama Perusahaan] merupakan perusahaan yang bergerak di bidang [bidang usaha perusahaan]. Perusahaan menjalankan kegiatan usaha berupa [produk atau layanan utama]. Dalam mendukung kegiatan operasional, perusahaan memanfaatkan sistem informasi untuk membantu pengelolaan proses bisnis dan informasi.
 
-Selama pelaksanaan Magang Industri, penulis ditempatkan pada [nama divisi/unit] dengan peran sebagai Intern System Analyst. Penugasan utama berfokus pada analisis kebutuhan dan dukungan proses pengembangan fitur \textit{Chart of Accounts} (COA) pada [nama sistem].
+\section{Latar Belakang Magang dan Konteks Penugasan}
+Kegiatan Magang Industri merupakan sarana bagi mahasiswa untuk memahami penerapan pengetahuan dan keterampilan di lingkungan kerja. Melalui kegiatan ini, mahasiswa tidak hanya mengamati proses operasional, tetapi juga terlibat dalam pekerjaan yang memiliki keluaran dan tanggung jawab tertentu. Pada pelaksanaan magang di DB Klik, penulis ditempatkan sebagai \textit{Intern System Analyst} dan memperoleh penugasan utama pada pengembangan fitur \textit{Chart of Accounts} (COA).
+
+COA merupakan daftar akun yang digunakan untuk mengelompokkan transaksi keuangan ke dalam akun-akun pada sistem buku besar. Struktur akun membantu transaksi diklasifikasikan secara konsisten sehingga informasi keuangan dapat ditelusuri dan disajikan sesuai kebutuhan organisasi \parencite{romney2023}. Dalam sistem yang mengintegrasikan berbagai modul transaksi, ketepatan pencatatan COA bergantung pada kesesuaian pemetaan akun, sisi Debit dan Kredit, status dokumen, serta hubungan antara dokumen sumber, COA, dan \textit{General Ledger} (GL).
+
+Pengembangan fitur COA karena itu tidak hanya berhubungan dengan tampilan daftar akun. Fitur tersebut berkaitan dengan bagaimana data akun dikelola, bagaimana transaksi dari modul lain diteruskan ke pencatatan akuntansi, dan bagaimana pengguna menelusuri saldo serta histori transaksi. Ketidaksesuaian pada proses integrasi dapat menimbulkan perbedaan informasi antara modul sumber, COA, dan GL. Dokumen pemeriksaan pada lingkungan \textit{staging} tanggal 5 November 2026 menunjukkan bahwa aspek integrasi, pemetaan jurnal, dan keterlacakan dokumen merupakan bagian yang perlu diperiksa secara terstruktur \parencite{dbklikcoa2026}.
+
+Dalam penugasan tersebut, System Analyst berperan menghubungkan kebutuhan pengguna dengan pekerjaan tim pengembang. Pekerjaan dimulai dari wawancara pengguna untuk mengumpulkan kebutuhan, dilanjutkan dengan penyusunan \textit{flowchart} dan PRD, validasi alur, serta \textit{briefing} kepada programmer. Setelah implementasi, penulis menyusun \textit{test case}, menjalankan pengujian manual dan otomatis, mempresentasikan hasil kepada pengguna, kemudian mengikuti keputusan persetujuan sebelum fitur dilanjutkan ke lingkungan \textit{main}. Rangkaian ini memberikan pengalaman mengenai hubungan antara analisis kebutuhan, dokumentasi, koordinasi pengembangan, pengujian, dan penerapan perangkat lunak.
+
+\section{Profil Perusahaan}
+DB Klik merupakan tempat pelaksanaan Magang Industri. Informasi profil perusahaan pada bagian ini harus dilengkapi berdasarkan profil resmi perusahaan, dokumen pengenalan perusahaan, atau hasil konfirmasi kepada pembimbing lapangan. Uraian profil tidak dibuat berdasarkan perkiraan agar informasi mengenai badan usaha, bidang layanan, dan struktur organisasi tetap akurat.
 
 \subsection{Visi dan Misi Perusahaan}
-Visi perusahaan: [Masukkan visi resmi perusahaan.]
+Visi dan misi menjelaskan arah serta tujuan organisasi. Visi dan misi DB Klik perlu dituliskan sesuai dokumen resmi perusahaan sebagai berikut.
 
-Misi perusahaan:
-\begin{enumerate}
-\item [Misi pertama.]
-\item [Misi kedua.]
-\item [Misi ketiga.]
-\end{enumerate}
+\begin{itemize}
+\item \textbf{Visi:} [Masukkan pernyataan visi resmi DB Klik.]
+\item \textbf{Misi:} [Masukkan butir misi resmi DB Klik.]
+\end{itemize}
 
 \subsection{Struktur Organisasi}
-Struktur organisasi perusahaan menggambarkan pembagian fungsi, tanggung jawab, dan hubungan koordinasi antarbagian. Pada proses pengembangan fitur COA, pihak yang berkaitan dengan pekerjaan penulis meliputi pengguna sistem (\textit{user}), System Analyst, programmer, dan pihak yang memiliki kewenangan memberikan persetujuan. Struktur organisasi dan posisi unit kerja perlu ditampilkan berdasarkan data resmi atau hasil konfirmasi perusahaan.
+Struktur organisasi menggambarkan pembagian fungsi dan hubungan koordinasi di dalam perusahaan. Pada kegiatan pengembangan fitur COA, pihak yang berkaitan dengan pekerjaan penulis setidaknya mencakup pengguna yang memberikan kebutuhan dan validasi, System Analyst yang mengelola analisis serta dokumentasi, programmer yang mengimplementasikan kebutuhan, dan pihak yang memberikan persetujuan hasil. Nama jabatan, nama divisi, serta garis pelaporan perlu disesuaikan dengan struktur organisasi resmi yang berlaku di DB Klik.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.85\textwidth}{\centering
+[Masukkan bagan struktur organisasi DB Klik atau struktur unit kerja yang telah mendapat izin untuk dicantumkan.]
+}}
+\caption{Struktur organisasi DB Klik}
+\label{fig:struktur-organisasi}
+\end{figure}
 
 \subsection{Strategi Bisnis}
-Strategi bisnis perusahaan berkaitan dengan upaya mencapai tujuan organisasi melalui pengelolaan sumber daya dan pemanfaatan teknologi. Pengembangan sistem informasi dapat mendukung proses bisnis perusahaan. Uraian strategi pada bagian ini perlu disesuaikan dengan informasi resmi perusahaan dan hasil pengamatan selama magang.
+Strategi bisnis perusahaan perlu dijelaskan berdasarkan informasi resmi dan pengamatan selama magang, misalnya jenis pelanggan yang dilayani, layanan atau produk utama, pemanfaatan teknologi, dan upaya peningkatan proses operasional. Hubungan strategi bisnis dengan penugasan dapat dijelaskan melalui kebutuhan perusahaan terhadap sistem informasi yang mampu menyajikan data secara konsisten dan mendukung proses bisnis. Uraian strategi spesifik DB Klik pada bagian ini perlu dikonfirmasi kepada pembimbing lapangan.
 
 \subsection{Aspek Manajemen}
 \subsubsection{Aspek Produksi/Jasa}
-Bagian ini menjelaskan produk atau jasa yang dihasilkan perusahaan, proses penyediaannya, serta keterkaitan sistem informasi dengan kegiatan operasional. [Lengkapi berdasarkan profil dan observasi perusahaan.]
+Bagian ini menjelaskan produk atau jasa yang disediakan perusahaan, alur penyampaian layanan, serta peran sistem informasi dalam mendukung proses operasional. Karena penulis ditempatkan pada pekerjaan pengembangan fitur COA, pembahasan dapat menguraikan hubungan antara layanan sistem informasi, pengembangan perangkat lunak, dan kebutuhan pengguna. Jenis layanan, tahapan operasional, serta unit yang bertanggung jawab perlu dilengkapi berdasarkan data perusahaan.
 
 \subsubsection{Aspek Sumber Daya Manusia}
-Bagian ini menjelaskan pengelolaan sumber daya manusia secara umum, termasuk pembagian fungsi, pola koordinasi, pelatihan, dan ketentuan lain yang dapat dijelaskan berdasarkan informasi yang diizinkan perusahaan. Informasi internal yang bersifat rahasia tidak dicantumkan.
+Aspek sumber daya manusia mencakup pengelolaan tenaga kerja, pembagian tanggung jawab, proses rekrutmen, orientasi, pelatihan, evaluasi, serta kebijakan ketenagakerjaan. Informasi mengenai syarat rekrutmen, tunjangan, pelatihan, dan kebijakan karyawan harus diperoleh dari sumber perusahaan yang dapat digunakan untuk kepentingan laporan. Informasi pribadi atau kebijakan internal yang tidak diizinkan untuk dipublikasikan tidak dicantumkan.
 
 \section{Lingkup Unit Kerja}
 \subsection{Lokasi Unit Kerja Praktik Magang}
-Nama Perusahaan : [Nama Perusahaan]\\
-Alamat : [Alamat Perusahaan]\\
-Unit Kerja : [Nama Divisi/Unit]\\
-Posisi : Intern System Analyst\\
-Periode : [Tanggal Mulai] sampai [Tanggal Selesai]
+Identitas unit kerja pelaksanaan magang disajikan sebagai berikut.
+
+\begin{table}[H]
+\centering
+\caption{Identitas tempat dan unit kerja magang}
+\label{tab:identitas-magang}
+\begin{tabularx}{\textwidth}{|p{4.2cm}|X|}
+\hline
+\textbf{Keterangan} & \textbf{Informasi}\\ \hline
+Nama perusahaan & DB Klik / [nama badan usaha resmi]\\ \hline
+Alamat perusahaan & [Alamat lengkap perusahaan]\\ \hline
+Unit/divisi & [Nama unit atau divisi]\\ \hline
+Posisi magang & Intern System Analyst\\ \hline
+Objek penugasan & Pengembangan fitur Chart of Accounts (COA)\\ \hline
+Pembimbing lapangan & [Nama dan jabatan pembimbing]\\ \hline
+\end{tabularx}
+\end{table}
 
 \subsection{Lingkup Penugasan}
-Penulis menjalankan tugas sebagai Intern System Analyst dengan fokus pada proses analisis dan pengembangan fitur COA. Ruang lingkup pekerjaan meliputi:
+Penulis menjalankan peran sebagai Intern System Analyst dengan fokus pada analisis kebutuhan dan dukungan proses pengembangan fitur COA. Peran ini mencakup kegiatan analisis, dokumentasi, koordinasi, pengujian, dan komunikasi hasil. Rincian pekerjaan yang dilakukan meliputi:
+
 \begin{enumerate}
-\item Melakukan \textit{requirement gathering} melalui wawancara dengan pengguna.
-\item Menganalisis kebutuhan dan menyusun \textit{flowchart}.
-\item Memvalidasi \textit{flowchart} kepada pengguna dan melakukan revisi apabila diperlukan.
-\item Menyusun \textit{Product Requirement Document} (PRD).
-\item Melakukan \textit{briefing} pekerjaan kepada programmer.
-\item Menyusun timeline pengembangan.
-\item Membuat daftar pekerjaan programmer dan memantau progres penyelesaiannya. Daftar tersebut digunakan untuk pemantauan cakupan pekerjaan, bukan untuk menilai kinerja individu.
-\item Menyusun \textit{test case}.
-\item Melakukan \textit{manual testing} terhadap fungsi satu per satu.
-\item Melakukan \textit{automation testing}.
-\item Mempresentasikan hasil pengembangan kepada pengguna.
-\item Mendukung proses penerapan fitur setelah memperoleh persetujuan sesuai prosedur perusahaan.
+\item Melakukan \textit{requirement gathering} melalui wawancara dengan pengguna untuk memperoleh kebutuhan, aturan proses, dan hasil yang diharapkan.
+\item Mengolah hasil wawancara menjadi kebutuhan sistem dan menyusun \textit{flowchart} untuk menggambarkan alur proses.
+\item Melakukan validasi \textit{flowchart} kepada pengguna dan memperbarui dokumen apabila terdapat koreksi.
+\item Menyusun \textit{Product Requirement Document} (PRD) sebagai acuan kebutuhan dan ruang lingkup pekerjaan.
+\item Melakukan \textit{briefing} kepada programmer agar kebutuhan dan alur yang telah disepakati dipahami sebelum implementasi.
+\item Menyusun timeline pengerjaan dan memantau daftar tugas programmer berdasarkan target penyelesaian.
+\item Menyusun \textit{test case} berdasarkan kebutuhan dan kriteria penerimaan.
+\item Melakukan \textit{manual testing} dengan menjalankan skenario satu per satu dan membandingkan hasil aktual dengan hasil yang diharapkan.
+\item Menjalankan \textit{automation testing} sesuai skenario dan alat yang digunakan dalam tim.
+\item Mempresentasikan hasil pengembangan kepada pengguna dan mencatat masukan atau persetujuan.
+\item Memantau tindak lanjut penerapan fitur: fitur yang disetujui dapat dilanjutkan ke \textit{main}, sedangkan fitur yang belum disetujui tetap berada di \textit{staging} untuk diperbaiki dan diuji kembali.
 \end{enumerate}
 
+Daftar pekerjaan atau KPI yang disusun penulis digunakan sebagai alat pemantauan cakupan tugas dan progres programmer. Daftar tersebut bukan penilaian kinerja individu programmer.
+
 \subsection{Rencana dan Penjadwalan Kerja}
-Kegiatan Magang Industri berlangsung pada [tanggal mulai] sampai dengan [tanggal selesai]. Rencana penjadwalan kerja ditampilkan pada Tabel~\ref{tab:jadwal-magang}.
+Magang Industri dilaksanakan pada [tanggal mulai] sampai dengan [tanggal selesai]. Hari dan jam kerja mengikuti ketentuan perusahaan. Informasi yang belum tersedia perlu dilengkapi berdasarkan surat penerimaan magang atau konfirmasi pembimbing lapangan.
 
 \begin{table}[H]
 \centering
@@ -62,9 +91,10 @@ Kegiatan Magang Industri berlangsung pada [tanggal mulai] sampai dengan [tanggal
 \begin{tabular}{|p{5cm}|p{7cm}|}
 \hline
 \textbf{Keterangan} & \textbf{Informasi}\\ \hline
-Hari kerja & [Contoh: Senin--Jumat]\\ \hline
-Jam kerja & [Jam mulai--jam selesai]\\ \hline
-Periode magang & [Tanggal mulai--tanggal selesai]\\ \hline
-Lokasi & [Lokasi kerja/lokasi penempatan]\\ \hline
+Hari kerja & [Hari kerja yang berlaku]\\ \hline
+Jam kerja & [Jam mulai sampai jam selesai]\\ \hline
+Periode magang & [Tanggal mulai sampai tanggal selesai]\\ \hline
+Lokasi kerja & [Kantor/hybrid/remote sesuai kondisi aktual]\\ \hline
+Pembimbing lapangan & [Nama pembimbing]\\ \hline
 \end{tabular}
 \end{table}
